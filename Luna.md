@@ -47,7 +47,17 @@ Kam se mají doplňky nainstalovat — **Stremio** nebo **Nuvio** (obojí umí v
 
 ![Konfigurace Luny](images/setup-konfigurace.png)
 
-Priority jazyka zvuku a titulků (přetahováním pořadí), zobrazení vlajek místo kódů zemí, skóre shody u streamů, originální (needitovaná) audio stopa, a přepínače **Vyhledávání obsahu** / **Katalog** / **Nahradit Cinemeta** — týkají se přímo toho, co Luna vrací jako metadata a streamy, promítne se to i do výsledků v Nokturnu (Kodi i HA).
+Priority jazyka zvuku a titulků (přetahováním pořadí) a přepínače pod nimi — týkají se přímo toho, co Luna vrací jako metadata a streamy, promítne se to i do výsledků v Nokturnu (Kodi i HA):
+
+- **Zobrazit vlajky místo kódů** — jazyk zvuku/titulků ve výpisu streamu jako vlaječka, ne dvoupísmenný kód (`CZ`).
+- **Zobrazit skóre shody u streamů** — u každého streamu procento, jak moc název souboru odpovídá hledanému titulu.
+- **Zobrazit originální audio stopu u streamů** — nabídne i needitovanou/originální stopu tam, kde ji soubor má, ne jen tu vybranou podle priority jazyka.
+- **Vyhledávání obsahu** — zapíná/vypíná fulltextové hledání přes Lunu (to samé, co v Kodi doplňku přepínač *Hledat i fulltextem na WebShare*).
+- **Katalog** — zapíná/vypíná TMDB katalogy Luny (Trendy, Populární, Podle roku…).
+- **Nahradit Cinemeta** — Luna se ve Stremiu/Nuviu nabídne jako náhrada výchozího addonu Cinemeta (stejné katalogy filmů/seriálů, ale s doplněnými streamy).
+- **Jazyk katalogu** — jazyk, ve kterém Luna vrací názvy/popisy titulů v katalogu (např. Čeština).
+
+Po úpravě je potřeba potvrdit **Uložit konfiguraci** dole na stránce.
 
 ### 3. Ruční instalace — adresy pro Kodi/HA
 
