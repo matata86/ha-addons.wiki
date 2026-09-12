@@ -52,9 +52,9 @@ Priority jazyka zvuku a titulků (přetahováním pořadí) a přepínače pod n
 - **Vyhledávání obsahu** — zapíná/vypíná addon **Luna: Search** (fulltextové hledání na WebShare podle názvu titulu). V Kodi doplňku tomu odpovídá přepínač *Hledat i fulltextem na WebShare* — ale to je jen žádost z klienta; pokud je tahle volba v Luně vypnutá, `/search/…` adresa nic nevrátí bez ohledu na nastavení v Kodi/HA.
 - **Katalog** — zapíná/vypíná addon **Luna: Metadata** (TMDB katalogy typu Trendy, Populární, Podle žánru… a detail titulu). Bez něj Nokturno u zdroje Luna nedostane žádná metadata, jen streamy.
 - **Jazyk katalogu** — jazyk, ve kterém **Luna: Metadata** vrací názvy, popisy a žánry (např. Čeština → `cs-CZ`). Přímo ovlivňuje, jestli budou popisy filmů z Luny česky, nebo anglicky.
-- **Zobrazit vlajky místo kódů** — jazyk zvuku/titulků ve výpisu streamu jako vlaječka, ne dvoupísmenný kód (`CZ`).
-- **Zobrazit skóre shody u streamů** — u každého streamu procento, jak moc název souboru odpovídá hledanému titulu.
-- **Zobrazit originální audio stopu u streamů** — nabídne i needitovanou/originální stopu tam, kde ji soubor má, ne jen tu vybranou podle priority jazyka.
+- **Zobrazit vlajky místo kódů** — potvrzeno na živých datech: zapnuté posílá jazyk přímo jako vlaječku (`🇨🇿 5.1 · 🇬🇧 7.1`) místo textového kódu. Kodi doplněk i HA integrace si to samy převedou zpátky na `CZ`/`EN`, takže na výsledném zobrazení v Nokturnu tahle volba nic nemění.
+- **Zobrazit skóre shody u streamů** — potvrzeno na živém příkladu: nejistá shoda (např. soubor s jinou stopáží, než čeká metadata) dostane u kvality viditelné procento, `🔎︎ 60%`; jistá shoda (stejná stopáž) žádné procento nemá.
+- **Zobrazit originální audio stopu u streamů** — podle názvu má nabídnout i needitovanou/originální stopu tam, kde ji soubor má, ne jen tu vybranou podle priority jazyka. Tohle se mi nepodařilo ověřit na živých datech stejně jistě jako předchozí dvě — vyžadovalo by to přepnout volbu na produkčním serveru a riskovat dočasnou změnu chování pro Kodi i HA, které ho teď používají.
 - **Nahradit Cinemeta** — týká se jen Stremia/Nuvia (nabídne Lunu jako náhradu vestavěného addonu Cinemeta); na Nokturno nemá vliv, to si metadata bere vždy přímo z `Luna: Metadata` bez ohledu na tenhle přepínač.
 
 Po úpravě je potřeba potvrdit **Uložit konfiguraci** dole na stránce.
