@@ -47,15 +47,15 @@ Kam se mají doplňky nainstalovat — **Stremio** nebo **Nuvio** (obojí umí v
 
 ![Konfigurace Luny](images/setup-konfigurace.png)
 
-Priority jazyka zvuku a titulků (přetahováním pořadí) a přepínače pod nimi — týkají se přímo toho, co Luna vrací jako metadata a streamy, promítne se to i do výsledků v Nokturnu (Kodi i HA):
+Priority jazyka zvuku a titulků (přetahováním pořadí) a přepínače pod nimi. Tahle sekce mění, co přesně Luna vrací jako metadata a streamy — a promítne se to i do Nokturna (Kodi i HA). Luna totiž **není jeden doplněk, ale tři samostatné Stremio addony na stejném tokenu** (viz krok 3 níže) a část těchto přepínačů přímo řídí, které z nich vůbec běží — ověřeno přímo dotazem na manifest jednotlivých adres:
 
+- **Vyhledávání obsahu** — zapíná/vypíná addon **Luna: Search** (fulltextové hledání na WebShare podle názvu titulu). V Kodi doplňku tomu odpovídá přepínač *Hledat i fulltextem na WebShare* — ale to je jen žádost z klienta; pokud je tahle volba v Luně vypnutá, `/search/…` adresa nic nevrátí bez ohledu na nastavení v Kodi/HA.
+- **Katalog** — zapíná/vypíná addon **Luna: Metadata** (TMDB katalogy typu Trendy, Populární, Podle žánru… a detail titulu). Bez něj Nokturno u zdroje Luna nedostane žádná metadata, jen streamy.
+- **Jazyk katalogu** — jazyk, ve kterém **Luna: Metadata** vrací názvy, popisy a žánry (např. Čeština → `cs-CZ`). Přímo ovlivňuje, jestli budou popisy filmů z Luny česky, nebo anglicky.
 - **Zobrazit vlajky místo kódů** — jazyk zvuku/titulků ve výpisu streamu jako vlaječka, ne dvoupísmenný kód (`CZ`).
 - **Zobrazit skóre shody u streamů** — u každého streamu procento, jak moc název souboru odpovídá hledanému titulu.
 - **Zobrazit originální audio stopu u streamů** — nabídne i needitovanou/originální stopu tam, kde ji soubor má, ne jen tu vybranou podle priority jazyka.
-- **Vyhledávání obsahu** — zapíná/vypíná fulltextové hledání přes Lunu (to samé, co v Kodi doplňku přepínač *Hledat i fulltextem na WebShare*).
-- **Katalog** — zapíná/vypíná TMDB katalogy Luny (Trendy, Populární, Podle roku…).
-- **Nahradit Cinemeta** — Luna se ve Stremiu/Nuviu nabídne jako náhrada výchozího addonu Cinemeta (stejné katalogy filmů/seriálů, ale s doplněnými streamy).
-- **Jazyk katalogu** — jazyk, ve kterém Luna vrací názvy/popisy titulů v katalogu (např. Čeština).
+- **Nahradit Cinemeta** — týká se jen Stremia/Nuvia (nabídne Lunu jako náhradu vestavěného addonu Cinemeta); na Nokturno nemá vliv, to si metadata bere vždy přímo z `Luna: Metadata` bez ohledu na tenhle přepínač.
 
 Po úpravě je potřeba potvrdit **Uložit konfiguraci** dole na stránce.
 
