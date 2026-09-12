@@ -35,10 +35,32 @@ Addon běží v **`host_network`** (ne v izolované síti Dockeru) — je to nut
 
 ## Použití
 
-Po spuštění addonu otevři jeho webové rozhraní (tlačítko **Otevřít webové rozhraní**, nebo přímo `http://IP-HA:7126/setup`) a přihlas WebShare — setup stránka pak vypíše hotové instalační adresy pro jednotlivé klienty:
+Po spuštění addonu otevři jeho webové rozhraní (tlačítko **Otevřít webové rozhraní**, nebo přímo `http://IP-HA:7126/setup`) a přihlas WebShare. Setup je průvodce o třech krocích:
 
-- **Stremio v LAN** — instaluj přes HTTPS adresu, kterou setup vypíše, tvaru `https://192-168-x-y.my.local-ip.co:7127/…` (Stremio jinou než HTTPS adresu v LAN odmítne).
-- **Nuvio** a **Kodi (Nokturno)** — stačí obyčejná HTTP adresa ze stejné stránky, `http://IP-HA:7126/…`. V Kodi doplňku Nokturno se zadává v Nastavení → Luna → *Adresa doplňku nebo token ze setu* (viz [wiki Kodi doplňku](https://github.com/matata86/plugin.video.nokturno/wiki/Zdroje-a-nastaveni#luna-absolute-cinema)); v HA integraci Nokturno obdobně v [Nastavení](https://github.com/matata86/nokturno-ha/wiki/Nastaveni#účty-a-zdroje).
+### 1. Vyberte přehrávač
+
+![Vyberte přehrávač](images/setup-vyberte-prehravac.png)
+
+Kam se mají doplňky nainstalovat — **Stremio** nebo **Nuvio** (obojí umí vygenerovat instalační odkazy/QR rovnou pro danou aplikaci). Dole je i **Ruční instalace** — vygeneruje adresy bez přihlášení do konkrétní appky, což je přesně to, co potřebuješ pro **Kodi doplněk Nokturno** nebo **HA integraci Nokturno** (ty se Stremiem/Nuviem nemají nic společného, chtějí jen adresu serveru).
+
+### 2. Konfigurace
+
+![Konfigurace Luny](images/setup-konfigurace.png)
+
+Priority jazyka zvuku a titulků (přetahováním pořadí), zobrazení vlajek místo kódů zemí, skóre shody u streamů, originální (needitovaná) audio stopa, a přepínače **Vyhledávání obsahu** / **Katalog** / **Nahradit Cinemeta** — týkají se přímo toho, co Luna vrací jako metadata a streamy, promítne se to i do výsledků v Nokturnu (Kodi i HA).
+
+### 3. Ruční instalace — adresy pro Kodi/HA
+
+![Ruční instalace](images/setup-rucni-instalace.png)
+
+Tři adresy, každá jiná Stremio "podslužba" stejného serveru: **Luna: Metadata**, **Luna: Absolute Cinema**, **Luna: Search**. **Pro Kodi doplněk Nokturno i HA integraci je jedno, kterou z nich zkopíruješ** — všechny tři vedou na stejný server se stejným přístupovým tokenem, liší se jen tím, na kterou konkrétní část protokolu ukazují. Nokturno si z vložené adresy samo vytáhne jen token a adresu serveru, zbytek cesty ho nezajímá.
+
+Doporučení: vezmi prostřední — **"Luna: Absolute Cinema"** (tlačítko **Kopírovat**) — a vlož ji celou do:
+
+- **Kodi doplněk**: Nastavení → Luna → *Adresa doplňku nebo token ze setu* (viz [wiki Kodi doplňku](https://github.com/matata86/plugin.video.nokturno/wiki/Zdroje-a-nastaveni#luna-absolute-cinema)).
+- **HA integrace**: Nastavení integrace → *Luna — adresa serveru* / *token* (viz [wiki HA integrace](https://github.com/matata86/nokturno-ha/wiki/Nastaveni#účty-a-zdroje)).
+
+**Stremio v LAN** (mimo Kodi/HA) navíc vyžaduje HTTPS adresu z kroku 1, tvaru `https://192-168-x-y.my.local-ip.co:7127/…` — obyčejnou HTTP adresu odmítne.
 
 ## Bez Home Assistantu
 
