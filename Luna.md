@@ -1,0 +1,90 @@
+# Luna: Absolute Cinema
+
+Server pro Stremio, Nuvio i Kodi (doplněk [Nokturno](https://github.com/matata86/plugin.video.nokturno)) — přehrávání z WebShare, TMDB katalogy, rozpoznaná kvalita a jazyky u nalezených streamů. Jedna instalace na Home Assistantu obslouží všechny klienty v celé síti najednou.
+
+**Co Luna dělá a jak funguje princip přehrávání šifrovaného obsahu z WebShare je popsané na oficiálním vlákně:** [Luna: Absolute Cinema — addon pro přehrávání šifrovaného obsahu z WebShare (stremio.cz)](https://stremio.cz/d/47-luna-absolute-cinema-addon-pro-prehravani-sifrovaneho-obsahu-z-webshare). Tenhle addon je jen pohodlný obal — spouští přesně tu binárku, o které je řeč na fóru, jako službu Home Assistantu. Vlákno je i místo, odkud se **binárka Luny stahuje** (viz níž) a kam patří obecné dotazy k provozu/aktualizacím samotné Luny.
+
+## Binárka Luny
+
+Luna není volně šiřitelná, addon ji sám o sobě neobsahuje. Stáhni ji z fóra [stremio.cz](https://stremio.cz/d/47-luna-absolute-cinema-addon-pro-prehravani-sifrovaneho-obsahu-z-webshare) podle architektury svého Home Assistantu:
+
+| Architektura HA | Soubor z fóra | Ulož jako |
+|---|---|---|
+| **amd64** (PC, Intel NUC, většina VM) | `luna-x_y_z-linux-amd64` | `share/luna/luna-amd64` |
+| **aarch64** (64bit HAOS — dnes většina Raspberry Pi instalací) | `luna-x_y_z-linux-arm64` | `share/luna/luna-aarch64` |
+| **armv7** (32bit HAOS, starší Raspberry Pi) | `luna-x_y_z-linux-arm` | `share/luna/luna-armv7` |
+
+Soubor nahraj přes Samba addon do sdílené složky HA, do podsložky `luna` (tedy `share/luna/…`), pod názvem podle tabulky výše. Klidně tam nahraj **všechny tři najednou** — addon při startu sám zjistí architekturu HA (`uname -m`) a použije odpovídající soubor, ostatní ignoruje. Jedna sdílená složka tak funguje pro všechny instalace v síti bez ohledu na to, na jakém HW běží. Starší jednoarchové instalace mohou dál používat `share/luna/luna` (bez přípony) jako zálohu, když soubor pro danou architekturu chybí.
+
+Alternativa bez Samby: vyplň v nastavení **`luna_binary_url`** — přímou adresu ke stažení (např. z vlastního NAS/webu). Obsahuje-li adresa `{arch}`, addon ho při stahování nahradí za `amd64`/`aarch64`/`armv7` podle zjištěné architektury — jedna URL tak může mířit na všechny varianty najednou.
+
+Addon si binárku uloží do `/data` a při každém startu ji ze sdílené složky obnoví, pokud se změnila — aktualizace Luny na novou verzi = jen přepsat soubor(y) ve `share/luna/` a restartovat addon.
+
+## Nastavení
+
+| Volba | Výchozí | Význam |
+|---|---|---|
+| **Adresa ke stažení binárky** (`luna_binary_url`) | prázdné | Použije se, když binárka chybí ve `/share/luna/`. Podporuje `{arch}` jako zástupný symbol. |
+| **Architektura binárky** (`luna_arch`) | `auto` | `auto` = podle HW Home Assistantu, nebo vynuceně `amd64` / `aarch64` / `armv7` (např. pro test jiné architektury). |
+| **Port** (`port`) | `7126` | HTTP port — stačí pro Nuvio a Kodi (Nokturno). |
+| **HTTPS port** (`https_port`) | `7127` | HTTPS port — **Stremio v LAN jiné než HTTPS nepřijme.** |
+| **Povolit HTTPS** (`enable_https`) | zapnuto | Zapíná HTTPS s certifikátem `local-ip.co`. |
+| **Vypnout autoaktualizaci** (`no_update`) | zapnuto | Vypne autoaktualizaci uvnitř samotné Luny — verzi řídíš výměnou binárky v `share/luna/`. |
+
+Addon běží v **`host_network`** (ne v izolované síti Dockeru) — je to nutnost: Luna nabízí instalační adresu doplňku podle IP, na které poslouchá, a v bridge síti by nabídla vnitřní IP kontejneru, ne skutečnou adresu Home Assistantu v LAN.
+
+## Použití
+
+Po spuštění addonu otevři jeho webové rozhraní (tlačítko **Otevřít webové rozhraní**, nebo přímo `http://IP-HA:7126/setup`) a přihlas WebShare — setup stránka pak vypíše hotové instalační adresy pro jednotlivé klienty:
+
+- **Stremio v LAN** — instaluj přes HTTPS adresu, kterou setup vypíše, tvaru `https://192-168-x-y.my.local-ip.co:7127/…` (Stremio jinou než HTTPS adresu v LAN odmítne).
+- **Nuvio** a **Kodi (Nokturno)** — stačí obyčejná HTTP adresa ze stejné stránky, `http://IP-HA:7126/…`. V Kodi doplňku Nokturno se zadává v Nastavení → Luna → *Adresa doplňku nebo token ze setu* (viz [wiki Kodi doplňku](https://github.com/matata86/plugin.video.nokturno/wiki/Zdroje-a-nastaveni#luna-absolute-cinema)); v HA integraci Nokturno obdobně v [Nastavení](https://github.com/matata86/nokturno-ha/wiki/Nastaveni#účty-a-zdroje).
+
+## Bez Home Assistantu
+
+Luna je jedna binárka, Home Assistant je jen pohodlný obal. Stejný soubor (nebo verze pro Windows/macOS z fóra) spustíš přímo na libovolném počítači, který běží nepřetržitě — NAS, Raspberry Pi, mini PC:
+
+```bash
+chmod +x luna-1_6_0-linux-amd64
+./luna-1_6_0-linux-amd64 --https --no-update
+```
+
+Setup najdeš na `http://<IP-počítače>:7126/setup`, HTTPS pro Stremio na `https://<IP-s-pomlčkami>.my.local-ip.co:7127/setup`. Parametry `--port`, `--https-port`, `--https` viz `luna --help`.
+
+**Aby běžela pořád (Linux, systemd):**
+
+```ini
+# /etc/systemd/system/luna.service
+[Unit]
+Description=Luna Absolute Cinema
+After=network-online.target
+
+[Service]
+ExecStart=/opt/luna/luna --https --no-update
+WorkingDirectory=/opt/luna
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+```
+
+`sudo systemctl enable --now luna`
+
+**Docker** (např. na NAS) — binárka je statická, stačí minimální image s host sítí:
+
+```yaml
+services:
+  luna:
+    image: alpine:3
+    container_name: luna
+    restart: unless-stopped
+    network_mode: host      # Luna musí vidět skutečnou IP kvůli instalační adrese doplňku
+    volumes:
+      - ./luna:/luna:ro
+      - ./data:/root
+    command: /luna --https --no-update
+```
+
+Windows/macOS: stáhni zip pro svou platformu z fóra a spusť aplikaci — má stejné `/setup`.
+
+Pokračuj na [Řešení problémů](Reseni-problemu), nebo zpět na [Domů](Home).
